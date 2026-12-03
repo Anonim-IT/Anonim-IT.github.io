@@ -1,0 +1,185 @@
+/* ===== HERO ПРАВИЛ ===== */
+.rules-hero {
+    padding: 160px 0 60px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+}
+
+.rules-hero::before {
+    content: '';
+    position: absolute;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(255, 107, 53, 0.12), transparent 70%);
+    filter: blur(80px);
+    pointer-events: none;
+}
+
+.rules-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: -2px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.rules-subtitle {
+    max-width: 540px;
+    margin: 0 auto;
+    color: var(--text-muted);
+    font-size: 1rem;
+    position: relative;
+    z-index: 2;
+}
+
+/* ===== КОНТЕНТ ===== */
+.rules-content {
+    padding: 40px 0 100px;
+}
+
+.rules-nav {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 60px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 80px;
+    z-index: 100;
+    background: var(--bg);
+    padding: 16px 0;
+    border-radius: var(--radius);
+}
+
+.rules-nav-link {
+    padding: 8px 18px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    transition: all 0.3s var(--ease);
+}
+
+.rules-nav-link:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* ===== СТАТЬИ ===== */
+.rules-article {
+    position: relative;
+    padding: 40px 40px 40px 100px;
+    margin-bottom: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    scroll-margin-top: 120px;
+    transition: border-color 0.3s;
+}
+
+.rules-article:hover {
+    border-color: var(--border-hover);
+}
+
+.rule-number {
+    position: absolute;
+    top: 32px;
+    left: 28px;
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 900;
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+}
+
+.rules-article h2 {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+}
+
+.rule-list {
+    list-style: none;
+    counter-reset: rule;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.rule-list li {
+    counter-increment: rule;
+    position: relative;
+    padding-left: 36px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
+}
+
+.rule-list li::before {
+    content: counter(rule, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--accent);
+    background: rgba(255, 107, 53, 0.1);
+    border: 1px solid rgba(255, 107, 53, 0.2);
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+}
+
+.rules-footer-note {
+    margin-top: 40px;
+    padding: 28px;
+    background: rgba(255, 107, 53, 0.06);
+    border: 1px solid rgba(255, 107, 53, 0.2);
+    border-radius: var(--radius);
+    text-align: center;
+}
+
+.rules-footer-note p {
+    color: var(--text-muted);
+    font-size: 0.92rem;
+}
+
+.rules-footer-note a {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.rules-footer-note a:hover {
+    color: var(--accent-2);
+}
+
+/* ===== АДАПТИВ ===== */
+@media (max-width: 768px) {
+    .rules-hero { padding: 120px 0 40px; }
+    .rules-nav { position: static; padding: 0; }
+    .rules-article { padding: 70px 22px 28px; }
+    .rule-number { top: 22px; left: 22px; font-size: 1.5rem; }
+    .rules-article h2 { font-size: 1.2rem; }
+    .rule-list li { font-size: 0.9rem; padding-left: 32px; }
+}
