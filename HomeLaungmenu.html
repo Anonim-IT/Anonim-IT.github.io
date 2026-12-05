@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Меню кальянной HomeLaung — авторские миксы, классика, фруктовые и крепкие табаки.">
+    <title>Меню — HomeLaung</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="HomeLaungcss/style.css">
+    <link rel="stylesheet" href="HomeLaungcss/menu.css">
+</head>
+<body>
+
+    <!-- НАВИГАЦИЯ -->
+    <nav id="navbar">
+        <a href="HomeLaung.html" class="logo">
+            <span class="logo-mark">HL</span>
+            <span class="logo-text">HomeLaung</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="HomeLaung.html#about">О нас</a></li>
+            <li><a href="HomeLaungmenu.html" class="active-link">Меню</a></li>
+            <li><a href="HomeLaung.html#gallery">Галерея</a></li>
+            <li><a href="HomeLaungrules.html">Правила</a></li>
+            <li><a href="HomeLaung.html#contacts">Контакты</a></li>
+            <li><a href="HomeLaung.html#booking" class="nav-cta">Забронировать</a></li>
+        </ul>
+        <button class="burger" id="burger" aria-label="Меню">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- HERO МЕНЮ -->
+    <header class="menu-hero">
+        <div class="container">
+            <span class="section-tag">Табаки и миксы</span>
+            <h1 class="menu-title">Наше <span class="gradient-text">меню</span></h1>
+            <p class="menu-subtitle">
+                От классических вкусов до авторских экспериментов. 
+                Каждый найдёт свой идеальный микс.
+            </p>
+        </div>
+    </header>
+
+    <!-- МЕНЮ -->
+    <section class="menu-page">
+        <div class="container">
+            <div class="menu-tabs reveal" id="menuTabs">
+                <button class="menu-tab active" data-cat="all">Все</button>
+                <button class="menu-tab" data-cat="signature">По секрету всему свету</button>
+                <button class="menu-tab" data-cat="classic">Старая школа</button>
+                <button class="menu-tab" data-cat="fruit">Колхозный рынок</button>
+                <button class="menu-tab" data-cat="strong">Тяжелая артиллерия</button>
+                <button class="menu-tab" data-cat="drinks">Ларек на остановке</button>
+                <button class="menu-tab" data-cat="gastronom">Гастрономия</button>
+            </div>
+
+            <div class="menu-grid reveal" id="menuGrid"></div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="menu-cta">
+        <div class="container">
+            <div class="cta-card">
+                <h2>Не знаете, что выбрать?</h2>
+                <p>Наши мастера помогут подобрать идеальный микс под ваше настроение.</p>
+                <a href="HomeLaung.html#booking" class="btn btn-primary">
+                    Забронировать стол
+                    <span class="btn-arrow">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ФУТЕР -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <span class="logo-mark">HL</span>
+                        <span class="logo-text">HomeLaung</span>
+                    </div>
+                    <p class="footer-tagline">Кальянная с характером. Дым, который остаётся с вами.</p>
+                </div>
+                <div class="footer-nav">
+                    <h5>Навигация</h5>
+                    <a href="HomeLaung.html#about">О нас</a>
+                    <a href="HomeLaungmenu.html">Меню</a>
+                    <a href="HomeLaung.html#gallery">Галерея</a>
+                    <a href="HomeLaungrules.html">Правила</a>
+                </div>
+                <div class="footer-nav">
+                    <h5>Контакты</h5>
+                    <a href="tel:+74951234567">+7 (495) 123-45-67</a>
+                    <a href="mailto:hello@homelaung.ru">hello@homelaung.ru</a>
+                    <a href="HomeLaung.html#booking">Бронирование</a>
+                </div>
+                <div class="footer-social">
+                    <h5>Соцсети</h5>
+                    <div class="social-links">
+                        <a href="#" aria-label="Instagram">📷</a>
+                        <a href="#" aria-label="Telegram">✈️</a>
+                        <a href="#" aria-label="VK">💬</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 HomeLaung. Все права защищены.</p>
+                <p class="footer-legal">18+ · Курение вредит вашему здоровью</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="HomeLaungjs/menu-data.js"></script>
+    <script src="HomeLaungjs/main.js"></script>
+</body>
+</html>

@@ -3,44 +3,46 @@ const navbar = document.getElementById('navbar');
 const burger = document.getElementById('burger');
 const navLinks = document.getElementById('navLinks');
 
-window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 50);
-});
-
-burger.addEventListener('click', () => {
-    burger.classList.toggle('active');
-    navLinks.classList.toggle('open');
-});
-
-document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-        burger.classList.remove('active');
-        navLinks.classList.remove('open');
+if (navbar && burger && navLinks) {
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('scrolled', window.scrollY > 50);
     });
-});
 
-// ===== МЕНЮ =====
+    burger.addEventListener('click', () => {
+        burger.classList.toggle('active');
+        navLinks.classList.toggle('open');
+    });
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+        link.addEventListener('click', () => {
+            burger.classList.remove('active');
+            navLinks.classList.remove('open');
+        });
+    });
+}
+
+// ===== МЕНЮ (только если есть на странице) =====
 const menuGrid = document.getElementById('menuGrid');
 const tabs = document.querySelectorAll('.menu-tab');
 
-function renderMenu(category) {
-    const filtered = category === 'all'
-        ? menuData
-        : menuData.filter(i => i.cat === category);
+if (menuGrid && tabs.length > 0) {
+    function renderMenu(category) {
+        const filtered = category === 'all'
+            ? menuData
+            : menuData.filter(i => i.cat === category);
 
-    menuGrid.innerHTML = filtered.map(item => `
-        <div class="menu-item">
-            <div class="menu-item-info">
-                <h4>${item.name}</h4>
-                <p>${item.desc}</p>
-                ${item.badge ? `<span class="menu-badge">${item.badge}</span>` : ''}
+        menuGrid.innerHTML = filtered.map(item => `
+            <div class="menu-item">
+                <div class="menu-item-info">
+                    <h4>${item.name}</h4>
+                    <p>${item.desc}</p>
+                    ${item.badge ? `<span class="menu-badge">${item.badge}</span>` : ''}
+                </div>
+                <div class="menu-price">${item.price}</div>
             </div>
-            <div class="menu-price">${item.price}</div>
-        </div>
-    `).join('');
-}
+        `).join('');
+    }
 
-if (menuGrid) {
     tabs.forEach(tab => {
         tab.addEventListener('click', () => {
             tabs.forEach(t => t.classList.remove('active'));
