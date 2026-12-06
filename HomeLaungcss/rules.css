@@ -1,31 +1,32 @@
+/* =========================================
+   ПРАВИЛА — ПОСТСОВЕТСКИЙ СТИЛЬ
+   ========================================= */
+
 /* ===== HERO ПРАВИЛ ===== */
 .rules-hero {
     padding: 160px 0 60px;
     text-align: center;
     position: relative;
+    background: var(--bg-concrete);
+    border-bottom: 6px solid var(--ochre);
     overflow: hidden;
-    background: var(--bg);
 }
 
 .rules-hero::before {
-    content: '';
+    content: '★';
     position: absolute;
-    top: -100px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(255, 107, 53, 0.12), transparent 70%);
-    filter: blur(80px);
+    font-size: 25rem;
+    color: rgba(200, 154, 63, 0.04);
+    top: 5%; right: 5%;
+    line-height: 1;
     pointer-events: none;
 }
 
 .rules-title {
     font-family: var(--font-display);
-    font-size: clamp(2rem, 5vw, 3.5rem);
-    font-weight: 900;
-    letter-spacing: -2px;
-    line-height: 1.1;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    letter-spacing: 4px;
     margin-bottom: 20px;
     position: relative;
     z-index: 2;
@@ -35,16 +36,19 @@
     max-width: 540px;
     margin: 0 auto;
     color: var(--text-muted);
-    font-size: 1rem;
+    font-size: 1.05rem;
+    font-style: italic;
     position: relative;
     z-index: 2;
 }
 
 /* ===== КОНТЕНТ ===== */
 .rules-content {
-    padding: 40px 0 100px;
+    padding: 60px 0 100px;
+    background: var(--bg-concrete);
 }
 
+/* Навигация по разделам */
 .rules-nav {
     display: flex;
     justify-content: center;
@@ -54,81 +58,119 @@
     position: sticky;
     top: 80px;
     z-index: 100;
-    background: var(--bg);
+    background: var(--bg-concrete);
     padding: 16px 0;
-    border-radius: var(--radius);
+    border-bottom: 2px dashed var(--ochre);
 }
 
 .rules-nav-link {
-    padding: 8px 18px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 100px;
-    color: var(--text-muted);
+    padding: 8px 16px;
+    background: var(--bg-paper);
+    border: 2px solid var(--text-ink);
+    color: var(--text-ink);
     text-decoration: none;
+    font-family: var(--font-mono);
     font-size: 0.8rem;
-    font-weight: 500;
-    transition: all 0.3s var(--ease);
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: all 0.2s;
+    box-shadow: 3px 3px 0 var(--ochre);
 }
 
 .rules-nav-link:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    background: var(--red);
+    color: var(--bg-paper);
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ochre);
 }
 
 /* ===== СТАТЬИ ===== */
 .rules-article {
     position: relative;
     padding: 40px 40px 40px 100px;
-    margin-bottom: 24px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-lg);
-    scroll-margin-top: 120px;
-    transition: border-color 0.3s;
+    margin-bottom: 30px;
+    background: var(--bg-paper);
+    color: var(--text-ink);
+    border: 3px solid var(--text-ink);
+    box-shadow: 8px 8px 0 var(--ochre);
+    scroll-margin-top: 140px;
+    transition: transform 0.2s;
 }
 
 .rules-article:hover {
-    border-color: var(--border-hover);
+    transform: translate(-2px, -2px);
+    box-shadow: 10px 10px 0 var(--red-dark);
 }
 
+/* Номер раздела */
 .rule-number {
     position: absolute;
     top: 32px;
-    left: 28px;
+    left: 24px;
     font-family: var(--font-display);
-    font-size: 2rem;
-    font-weight: 900;
-    background: var(--gradient);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--red);
     line-height: 1;
+    border: 3px solid var(--red);
+    padding: 8px 12px;
+    background: var(--bg-paper-dark);
 }
 
+/* Штампы */
+.rule-stamp {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--green-dark);
+    border: 2px solid var(--green-dark);
+    padding: 4px 10px;
+    transform: rotate(-8deg);
+    opacity: 0.8;
+    background: rgba(74, 93, 58, 0.1);
+}
+
+.rule-stamp.stamp-red {
+    color: var(--red);
+    border-color: var(--red);
+    background: rgba(184, 50, 42, 0.1);
+    transform: rotate(6deg);
+}
+
+/* Заголовки статей */
 .rules-article h2 {
     font-family: var(--font-display);
-    font-size: 1.4rem;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-    margin-bottom: 20px;
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-bottom: 24px;
+    color: var(--text-ink);
+    border-bottom: 2px solid var(--text-ink);
+    padding-bottom: 8px;
+    display: inline-block;
 }
 
+/* Списки */
 .rule-list {
     list-style: none;
     counter-reset: rule;
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
 }
 
 .rule-list li {
     counter-increment: rule;
     position: relative;
-    padding-left: 36px;
-    color: var(--text-muted);
-    font-size: 0.95rem;
-    line-height: 1.65;
+    padding-left: 40px;
+    color: #3a352e;
+    font-size: 1rem;
+    line-height: 1.6;
 }
 
 .rule-list li::before {
@@ -136,50 +178,107 @@
     position: absolute;
     left: 0;
     top: 0;
-    font-family: var(--font-display);
-    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     font-weight: 700;
-    color: var(--accent);
-    background: rgba(255, 107, 53, 0.1);
-    border: 1px solid rgba(255, 107, 53, 0.2);
-    width: 26px;
-    height: 26px;
+    color: var(--bg-paper);
+    background: var(--red);
+    border: 2px solid var(--red-dark);
+    width: 28px;
+    height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 8px;
 }
 
+/* Примечание */
 .rules-footer-note {
+    position: relative;
     margin-top: 40px;
-    padding: 28px;
-    background: rgba(255, 107, 53, 0.06);
-    border: 1px solid rgba(255, 107, 53, 0.2);
-    border-radius: var(--radius);
+    padding: 30px;
+    background: var(--bg-paper-dark);
+    border: 3px dashed var(--text-ink);
     text-align: center;
+    color: var(--text-ink);
 }
 
 .rules-footer-note p {
-    color: var(--text-muted);
-    font-size: 0.92rem;
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 10px;
 }
 
 .rules-footer-note a {
-    color: var(--accent);
+    color: var(--red);
     text-decoration: none;
-    font-weight: 600;
+    border-bottom: 2px solid var(--red);
+    font-weight: 700;
 }
 
 .rules-footer-note a:hover {
-    color: var(--accent-2);
+    color: var(--red-dark);
+}
+
+.note-stamp {
+    display: inline-block;
+    margin-top: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--green-dark);
+    border: 3px solid var(--green-dark);
+    padding: 6px 16px;
+    transform: rotate(-3deg);
+    opacity: 0.8;
+}
+
+/* Активная ссылка в навигации */
+.active-link {
+    color: var(--text) !important;
+    border-bottom-color: var(--red) !important;
 }
 
 /* ===== АДАПТИВ ===== */
 @media (max-width: 768px) {
     .rules-hero { padding: 120px 0 40px; }
-    .rules-nav { position: static; padding: 0; }
-    .rules-article { padding: 70px 22px 28px; }
-    .rule-number { top: 22px; left: 22px; font-size: 1.5rem; }
-    .rules-article h2 { font-size: 1.2rem; }
-    .rule-list li { font-size: 0.9rem; padding-left: 32px; }
+    
+    .rules-nav {
+        position: static;
+        padding: 0;
+        border-bottom: none;
+        margin-bottom: 40px;
+    }
+    
+    .rules-nav-link {
+        font-size: 0.7rem;
+        padding: 6px 12px;
+    }
+
+    .rules-article {
+        padding: 70px 20px 30px;
+        box-shadow: 5px 5px 0 var(--ochre);
+    }
+
+    .rule-number {
+        top: 16px;
+        left: 16px;
+        font-size: 1.8rem;
+        padding: 6px 10px;
+    }
+
+    .rule-stamp {
+        top: 16px;
+        right: 16px;
+        font-size: 0.6rem;
+    }
+
+    .rules-article h2 {
+        font-size: 1.2rem;
+    }
+
+    .rule-list li {
+        font-size: 0.9rem;
+        padding-left: 34px;
+    }
 }

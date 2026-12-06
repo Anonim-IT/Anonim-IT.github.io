@@ -4,10 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Меню кальянной HomeLaung — авторские миксы, классика, фруктовые и крепкие табаки.">
-    <title>Меню — HomeLaung</title>
+    <title>Меню — Лоджия</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;600;700;900&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Советские шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Roboto+Condensed:wght@300;400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="HomeLaungcss/style.css">
     <link rel="stylesheet" href="HomeLaungcss/menu.css">
 </head>
@@ -17,7 +18,7 @@
     <nav id="navbar">
         <a href="HomeLaung.html" class="logo">
             <span class="logo-mark">HL</span>
-            <span class="logo-text">HomeLaung</span>
+            <span class="logo-text">Лоджия</span>
         </a>
         <ul class="nav-links" id="navLinks">
             <li><a href="HomeLaung.html#about">О нас</a></li>
@@ -36,7 +37,7 @@
     <header class="menu-hero">
         <div class="container">
             <span class="section-tag">Табаки и миксы</span>
-            <h1 class="menu-title">Наше <span class="gradient-text">меню</span></h1>
+            <h1 class="menu-title">Наше <span class="accent">меню</span></h1>
             <p class="menu-subtitle">
                 От классических вкусов до авторских экспериментов. 
                 Каждый найдёт свой идеальный микс.
@@ -44,7 +45,7 @@
         </div>
     </header>
 
-    <!-- МЕНЮ -->
+    <!-- СЕКЦИЯ МЕНЮ -->
     <section class="menu-page">
         <div class="container">
             <div class="menu-tabs reveal" id="menuTabs">
@@ -55,13 +56,16 @@
                 <button class="menu-tab" data-cat="strong">Тяжелая артиллерия</button>
                 <button class="menu-tab" data-cat="drinks">Ларек на остановке</button>
                 <button class="menu-tab" data-cat="gastronom">Гастрономия</button>
+                <button class="menu-tab" data-cat="first">Первое</button>
+                <button class="menu-tab" data-cat="second">Второе</button>
+                <button class="menu-tab" data-cat="dessert">Третье (десерты)</button>
             </div>
 
             <div class="menu-grid reveal" id="menuGrid"></div>
         </div>
     </section>
 
-    <!-- CTA -->
+    <!-- CTA БЛОК -->
     <section class="menu-cta">
         <div class="container">
             <div class="cta-card">
