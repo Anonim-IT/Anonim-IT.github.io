@@ -205,55 +205,63 @@
                 </div>
 
                 <div class="booking reveal" id="booking">
-                    <span class="section-tag">Резерв стола</span>
-                    <h2 class="section-title">Бронирование</h2>
-                    <form class="booking-form" id="bookingForm">
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="name">Ваше имя</label>
-                                <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="phone">Телефон</label>
-                                <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
-                            </div>
-                        </div>
-                        <div class="form-row">
-                            <div class="form-group">
-                                <label for="guests">Гостей</label>
-                                <select id="guests" name="guests" required>
-                                    <option value="">Выберите</option>
-                                    <option value="1-2">1–2 человека</option>
-                                    <option value="3-4">3–4 человека</option>
-                                    <option value="5-6">5–6 человек</option>
-                                    <option value="7+">7 и более</option>
-                                </select>
-                            </div>
-                            <div class="form-group">
-                                <label for="hookah">Кальянов</label>
-                                <select id="hookah" name="hookah">
-                                    <option value="">Пока не знаю</option>
-                                    <option value="1">1 кальян</option>
-                                    <option value="2">2 кальяна</option>
-                                    <option value="3+">3 и более</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="form-group">
-                            <label for="date">Дата и время</label>
-                            <input type="datetime-local" id="date" name="date" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="comment">Пожелания</label>
-                            <textarea id="comment" name="comment" placeholder="Предпочтения по табаку, крепости, месту..."></textarea>
-                        </div>
-                        <button type="submit" class="btn btn-primary btn-full">
-                            Забронировать
-                            <span class="btn-arrow">→</span>
-                        </button>
-                        <div class="form-status" id="formStatus">✓ Спасибо! Мы свяжемся с вами для подтверждения.</div>
-                    </form>
-                </div>
+    <span class="section-tag">Резерв стола</span>
+    <h2 class="section-title">Бронирование</h2>
+    
+    <!-- ЗАМЕНИТЕ ССЫЛКУ В ACTION НА ВАШУ ИЗ FORMSPREE -->
+    <form class="booking-form" id="bookingForm" action="https://formspree.io/f/xkjbgrrb" method="POST">
+        
+        <!-- Настройки письма -->
+        <input type="hidden" name="_subject" value="🔥 Новая бронь в Лоджию!">
+        <input type="hidden" name="_language" value="ru">
+        <input type="hidden" name="_captcha" value="false"> <!-- Отключаем капчу для чистого дизайна -->
+        
+        <div class="form-row">
+            <div class="form-group">
+                <label for="name">Ваше имя</label>
+                <input type="text" id="name" name="name" placeholder="Иван Иванов" required>
+            </div>
+            <div class="form-group">
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group">
+                <label for="guests">Гостей</label>
+                <select id="guests" name="guests" required>
+                    <option value="">Выберите</option>
+                    <option value="1-2">1–2 человека</option>
+                    <option value="3-4">3–4 человека</option>
+                    <option value="5-6">5–6 человек</option>
+                    <option value="7+">7 и более</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="hookah">Кальянов</label>
+                <select id="hookah" name="hookah">
+                    <option value="">Пока не знаю</option>
+                    <option value="1">1 кальян</option>
+                    <option value="2">2 кальяна</option>
+                    <option value="3+">3 и более</option>
+                </select>
+            </div>
+        </div>
+        <div class="form-group">
+            <label for="date">Дата и время</label>
+            <input type="datetime-local" id="date" name="date" required>
+        </div>
+        <div class="form-group">
+            <label for="comment">Пожелания</label>
+            <textarea id="comment" name="comment" placeholder="Предпочтения по табаку, крепости, месту..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
+            Забронировать
+            <span class="btn-arrow">→</span>
+        </button>
+        <div class="form-status" id="formStatus">✓ Спасибо! Мы свяжемся с вами для подтверждения.</div>
+    </form>
+</div>
             </div>
         </div>
     </section>
