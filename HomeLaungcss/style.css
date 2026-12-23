@@ -1,30 +1,30 @@
 /* =========================================
-   HOME LAUNG — ПОСТСОВЕТСКИЙ СТИЛЬ
+   HOME LAUNG — КОСМОС-ВИНИЛ
    ========================================= */
 
 :root {
-    /* Палитра: бетон, выцветшая бумага, советский красный, охра */
-    --bg: #1a1816;
-    --bg-concrete: #2b2824;
-    --bg-paper: #e8e0d0;
-    --bg-paper-dark: #d4c9b3;
-    
-    --text: #f2ebda;
-    --text-ink: #1c1a17;
-    --text-muted: #a89f8c;
-    
-    --red: #b8322a;
-    --red-dark: #8a241e;
-    --ochre: #c99a3f;
-    --ochre-light: #e0b860;
-    --green: #4a5d3a;
-    --green-dark: #354228;
-    --blue-tile: #3a5a6b;
+    /* Палитра: космос, неон, винил, звёзды */
+    --bg: #0a0612;
+    --bg-concrete: #0d0a18;
+    --bg-paper: #17102a;
+    --bg-paper-dark: #1f1636;
+
+    --text: #f4f1ff;
+    --text-ink: #e8e2ff;
+    --text-muted: #9d92c4;
+
+    --red: #ff2e88;
+    --red-dark: #c41e68;
+    --ochre: #e8b04b;
+    --ochre-light: #ffd27a;
+    --green: #3ff0ff;
+    --green-dark: #1a7f8c;
+    --blue-tile: #6b2fb8;
 
     /* Шрифты */
-    --font-display: 'Oswald', sans-serif;
-    --font-serif: 'PT Serif', serif;
-    --font-mono: 'Roboto Condensed', sans-serif;
+    --font-display: 'Orbitron', 'Space Grotesk', sans-serif;
+    --font-serif: 'Inter', system-ui, sans-serif;
+    --font-mono: 'Space Mono', 'Roboto Condensed', monospace;
 
     --border: 2px solid var(--ochre);
 }
@@ -43,11 +43,18 @@ body {
     color: var(--text);
     line-height: 1.6;
     overflow-x: hidden;
-    /* Текстура бетона */
-    background-image: 
-        radial-gradient(circle at 10% 20%, rgba(255,255,255,0.02) 1px, transparent 1px),
-        radial-gradient(circle at 90% 80%, rgba(0,0,0,0.1) 1px, transparent 1px);
-    background-size: 30px 30px, 50px 50px;
+    /* Звёздное поле + туманности */
+    background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(107, 47, 184, 0.35), transparent 55%),
+        radial-gradient(ellipse at 80% 80%, rgba(255, 46, 136, 0.18), transparent 50%),
+        radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 30% 70%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 55% 35%, #fff, transparent),
+        radial-gradient(1px 1px at 75% 85%, #fff, transparent),
+        radial-gradient(1px 1px at 90% 15%, #fff, transparent),
+        radial-gradient(1.5px 1.5px at 45% 90%, #fff, transparent);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    background-attachment: fixed;
 }
 
 .container {
@@ -70,9 +77,10 @@ h1, h2, h3, h4 {
     color: var(--ochre);
     background: none;
     -webkit-text-fill-color: var(--ochre);
+    text-shadow: 0 0 18px rgba(232, 176, 75, 0.6);
 }
 
-.accent { color: var(--red); }
+.accent { color: var(--red); text-shadow: 0 0 12px rgba(255, 46, 136, 0.6); }
 
 .section-tag {
     font-family: var(--font-mono);
@@ -80,17 +88,19 @@ h1, h2, h3, h4 {
     font-weight: 700;
     letter-spacing: 4px;
     text-transform: uppercase;
-    color: var(--red);
-    border-bottom: 2px solid var(--red);
+    color: var(--green);
+    border-bottom: 2px solid var(--green);
     padding-bottom: 4px;
     display: inline-block;
     margin-bottom: 20px;
+    text-shadow: 0 0 10px rgba(63, 240, 255, 0.6);
 }
 
 .section-title {
     font-size: clamp(2rem, 5vw, 3rem);
     margin-bottom: 24px;
     color: var(--text);
+    text-shadow: 0 0 16px rgba(107, 47, 184, 0.7);
 }
 
 .section-body {
@@ -108,15 +118,17 @@ nav {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--bg-concrete);
+    background: rgba(13, 10, 24, 0.85);
     border-bottom: 4px solid var(--red);
+    box-shadow: 0 0 24px rgba(255, 46, 136, 0.35);
+    backdrop-filter: blur(8px);
     transition: all 0.3s;
 }
 
 nav.scrolled {
     padding: 12px 32px;
-    background: rgba(43, 40, 36, 0.95);
-    backdrop-filter: blur(4px);
+    background: rgba(13, 10, 24, 0.95);
+    backdrop-filter: blur(10px);
 }
 
 .logo {
@@ -130,13 +142,14 @@ nav.scrolled {
 .logo-mark {
     width: 42px; height: 42px;
     display: flex; align-items: center; justify-content: center;
-    background: var(--red);
-    color: var(--bg-paper);
+    background: radial-gradient(circle, var(--red) 0 45%, var(--ochre) 46% 60%, #0a0612 61%);
+    color: var(--text);
     font-family: var(--font-display);
     font-weight: 900;
     font-size: 1.1rem;
-    border-radius: 4px;
+    border-radius: 50%;
     border: 2px solid var(--ochre);
+    box-shadow: 0 0 18px rgba(255, 46, 136, 0.7);
 }
 
 .logo-text {
@@ -144,6 +157,7 @@ nav.scrolled {
     font-weight: 700;
     font-size: 1.4rem;
     letter-spacing: 2px;
+    text-shadow: 0 0 12px rgba(107, 47, 184, 0.8);
 }
 
 .nav-links {
@@ -167,18 +181,20 @@ nav.scrolled {
 
 .nav-links a:hover {
     color: var(--text);
-    border-bottom-color: var(--ochre);
+    border-bottom-color: var(--green);
+    text-shadow: 0 0 10px rgba(63, 240, 255, 0.7);
 }
 
 .nav-links a.nav-cta {
-    background: var(--red);
-    color: var(--bg-paper);
+    background: linear-gradient(90deg, var(--blue-tile), var(--red));
+    color: #fff;
     border: 2px solid var(--red-dark);
     margin-left: 10px;
+    box-shadow: 0 0 18px rgba(255, 46, 136, 0.55);
 }
 
 .nav-links a.nav-cta:hover {
-    background: var(--red-dark);
+    background: linear-gradient(90deg, var(--red), var(--blue-tile));
     border-color: var(--ochre);
 }
 
@@ -194,6 +210,7 @@ nav.scrolled {
 .burger span {
     width: 28px; height: 3px;
     background: var(--ochre);
+    box-shadow: 0 0 8px rgba(232, 176, 75, 0.7);
     transition: 0.3s;
 }
 
@@ -207,27 +224,35 @@ nav.scrolled {
     text-align: center;
     position: relative;
     padding: 140px 20px 80px;
-    background: linear-gradient(180deg, var(--bg-concrete) 0%, #1f1c19 100%);
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(107, 47, 184, 0.45), transparent 60%),
+        linear-gradient(180deg, var(--bg-concrete) 0%, #06040c 100%);
     border-bottom: 8px solid var(--bg-paper);
 }
 
-/* Плакатная рамка вокруг контента */
+/* Виниловая рамка вокруг контента */
 .hero-content {
     position: relative;
     z-index: 2;
     max-width: 800px;
     padding: 60px 40px;
     border: 4px solid var(--ochre);
-    background: rgba(26, 24, 22, 0.6);
-    box-shadow: 10px 10px 0 var(--red-dark);
+    border-radius: 24px;
+    background: rgba(10, 6, 18, 0.7);
+    box-shadow:
+        10px 10px 0 var(--red-dark),
+        0 0 40px rgba(107, 47, 184, 0.55),
+        inset 0 0 30px rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
 }
 
 .hero-content::before,
 .hero-content::after {
-    content: '★';
+    content: '✦';
     position: absolute;
-    color: var(--red);
+    color: var(--green);
     font-size: 1.5rem;
+    text-shadow: 0 0 12px var(--green);
 }
 
 .hero-content::before { top: -16px; left: 20px; background: var(--bg-concrete); padding: 0 8px; }
@@ -237,13 +262,14 @@ nav.scrolled {
     display: inline-block;
     padding: 6px 16px;
     background: var(--green-dark);
-    color: var(--bg-paper);
+    color: var(--text);
     border: 1px solid var(--ochre);
     font-family: var(--font-mono);
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 1px;
     margin-bottom: 24px;
+    box-shadow: 0 0 14px rgba(63, 240, 255, 0.4);
 }
 
 .hero-title {
@@ -251,6 +277,7 @@ nav.scrolled {
     font-weight: 700;
     letter-spacing: 4px;
     margin-bottom: 20px;
+    text-shadow: 0 0 24px rgba(107, 47, 184, 0.9);
 }
 
 .hero-desc {
@@ -269,7 +296,7 @@ nav.scrolled {
     margin-bottom: 40px;
 }
 
-/* Кнопки в советском стиле */
+/* Кнопки в космо-неоновом стиле */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -285,31 +312,33 @@ nav.scrolled {
     cursor: pointer;
     transition: all 0.2s;
     position: relative;
+    border-radius: 999px;
 }
 
 .btn-primary {
-    background: var(--red);
-    color: var(--bg-paper);
+    background: linear-gradient(90deg, var(--blue-tile), var(--red));
+    color: #fff;
     border-color: var(--red-dark);
-    box-shadow: 4px 4px 0 var(--ochre);
+    box-shadow: 0 0 20px rgba(255, 46, 136, 0.6), 4px 4px 0 var(--ochre);
 }
 
 .btn-primary:hover {
-    background: var(--red-dark);
+    background: linear-gradient(90deg, var(--red), var(--blue-tile));
     transform: translate(-2px, -2px);
-    box-shadow: 6px 6px 0 var(--ochre);
+    box-shadow: 0 0 30px rgba(255, 46, 136, 0.9), 6px 6px 0 var(--ochre);
 }
 
 .btn-ghost {
     background: transparent;
     color: var(--text);
-    border-color: var(--ochre);
+    border-color: var(--green);
+    box-shadow: 0 0 14px rgba(63, 240, 255, 0.35);
 }
 
 .btn-ghost:hover {
-    background: rgba(200, 154, 63, 0.1);
+    background: rgba(63, 240, 255, 0.1);
     transform: translate(-2px, -2px);
-    box-shadow: 4px 4px 0 var(--red);
+    box-shadow: 0 0 24px rgba(63, 240, 255, 0.7), 4px 4px 0 var(--red);
 }
 
 .hero-stats {
@@ -329,6 +358,7 @@ nav.scrolled {
     font-weight: 700;
     color: var(--ochre);
     display: block;
+    text-shadow: 0 0 14px rgba(232, 176, 75, 0.7);
 }
 .hero-stat-label {
     font-family: var(--font-mono);
@@ -349,7 +379,7 @@ section {
     position: relative;
 }
 
-/* О НАС (светлая, бумажная секция) */
+/* О НАС (светлая, «бумажная» секция → теперь «неоновая панель») */
 .about {
     background: var(--bg-paper);
     color: var(--text-ink);
@@ -358,8 +388,8 @@ section {
 }
 
 .about .section-title { color: var(--text-ink); }
-.about .section-body { color: #4a453d; }
-.about .section-tag { color: var(--green-dark); border-bottom-color: var(--green-dark); }
+.about .section-body { color: var(--text-muted); }
+.about .section-tag { color: var(--green); border-bottom-color: var(--green); }
 
 .about-grid {
     display: grid;
@@ -371,20 +401,24 @@ section {
 .about-visual .visual-card {
     position: relative;
     aspect-ratio: 1;
-    background: var(--green-dark);
-    border: 4px solid var(--text-ink);
-    border-radius: 8px;
+    background: var(--bg-concrete);
+    border: 4px solid var(--ochre);
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow: 10px 10px 0 var(--ochre);
-    /* Мозаичный узор */
-    background-image: repeating-conic-gradient(from 0deg at 50% 50%, var(--green-dark) 0deg 30deg, var(--green) 30deg 60deg);
+    box-shadow:
+        10px 10px 0 var(--red-dark),
+        0 0 40px rgba(107, 47, 184, 0.6);
+    /* Бороздки виниловой пластинки */
+    background-image: repeating-radial-gradient(circle at center,
+        var(--bg-paper-dark) 0 2px,
+        #0a0612 2px 5px);
 }
 
 .visual-emoji {
     font-size: 8rem;
-    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+    filter: drop-shadow(0 4px 12px rgba(255, 46, 136, 0.6));
     position: relative;
     z-index: 2;
 }
@@ -394,12 +428,13 @@ section {
     bottom: 16px;
     background: var(--bg-paper);
     color: var(--text-ink);
-    border: 2px solid var(--text-ink);
+    border: 2px solid var(--ochre);
     padding: 6px 16px;
     font-family: var(--font-mono);
     font-size: 0.8rem;
     font-weight: 700;
     text-transform: uppercase;
+    box-shadow: 0 0 14px rgba(232, 176, 75, 0.5);
 }
 
 .about-text .section-body:first-of-type::first-letter {
@@ -410,6 +445,7 @@ section {
     padding: 4px 8px 0 0;
     color: var(--red);
     font-weight: 700;
+    text-shadow: 0 0 14px rgba(255, 46, 136, 0.7);
 }
 
 .feature-list {
@@ -427,7 +463,7 @@ section {
     font-size: 1rem;
 }
 
-.feature-icon { color: var(--red); font-size: 1.2rem; }
+.feature-icon { color: var(--green); font-size: 1.2rem; text-shadow: 0 0 10px var(--green); }
 
 /* ГАЛЕРЕЯ */
 .gallery {
@@ -443,7 +479,8 @@ section {
 
 .gallery-item {
     background: var(--bg-paper-dark);
-    border: 3px solid var(--text-ink);
+    border: 3px solid var(--ochre);
+    border-radius: 14px;
     position: relative;
     display: flex;
     align-items: center;
@@ -451,12 +488,12 @@ section {
     overflow: hidden;
     cursor: pointer;
     transition: all 0.3s;
-    box-shadow: 5px 5px 0 var(--ochre);
+    box-shadow: 5px 5px 0 var(--red-dark), 0 0 20px rgba(107, 47, 184, 0.4);
 }
 
 .gallery-item:hover {
     transform: translate(-3px, -3px);
-    box-shadow: 8px 8px 0 var(--red);
+    box-shadow: 8px 8px 0 var(--red), 0 0 30px rgba(255, 46, 136, 0.7);
 }
 
 .gallery-item--large {
@@ -479,13 +516,15 @@ section {
     position: absolute;
     bottom: 10px;
     left: 10px;
-    background: var(--text-ink);
-    color: var(--bg-paper);
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--ochre);
     padding: 4px 10px;
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
+    box-shadow: 0 0 12px rgba(232, 176, 75, 0.5);
 }
 
 /* КОНТАКТЫ + БРОНИРОВАНИЕ */
@@ -514,25 +553,28 @@ section {
     padding: 18px;
     background: var(--bg-paper);
     color: var(--text-ink);
-    border: 2px solid var(--text-ink);
-    box-shadow: 4px 4px 0 var(--ochre);
+    border: 2px solid var(--ochre);
+    border-radius: 12px;
+    box-shadow: 4px 4px 0 var(--ochre), 0 0 18px rgba(107, 47, 184, 0.4);
     align-items: center;
 }
 
 .contact-icon {
     width: 44px; height: 44px;
     display: flex; align-items: center; justify-content: center;
-    background: var(--red);
-    color: var(--bg-paper);
+    background: linear-gradient(135deg, var(--red), var(--blue-tile));
+    color: #fff;
     font-size: 1.2rem;
     flex-shrink: 0;
     border: 2px solid var(--red-dark);
+    border-radius: 50%;
+    box-shadow: 0 0 14px rgba(255, 46, 136, 0.6);
 }
 
 .contact-card h4 {
     font-family: var(--font-mono);
     font-size: 0.8rem;
-    color: var(--green-dark);
+    color: var(--green);
     margin-bottom: 4px;
 }
 
@@ -545,8 +587,10 @@ section {
     padding: 24px;
     background: var(--bg-paper-dark);
     color: var(--text-ink);
-    border: 2px solid var(--text-ink);
+    border: 2px solid var(--ochre);
+    border-radius: 12px;
     margin-bottom: 24px;
+    box-shadow: 0 0 20px rgba(107, 47, 184, 0.4);
 }
 
 .hours-card h4 {
@@ -556,13 +600,14 @@ section {
     border-bottom: 2px solid var(--red);
     display: inline-block;
     padding-bottom: 4px;
+    text-shadow: 0 0 12px rgba(255, 46, 136, 0.6);
 }
 
 .hours-row {
     display: flex;
     justify-content: space-between;
     padding: 8px 0;
-    border-bottom: 1px dashed rgba(28, 26, 23, 0.3);
+    border-bottom: 1px dashed rgba(244, 241, 255, 0.2);
     font-family: var(--font-mono);
     font-weight: 600;
 }
@@ -583,9 +628,10 @@ section {
 .rules-link:hover {
     color: var(--text);
     border-color: var(--text);
+    text-shadow: 0 0 10px var(--green);
 }
 
-/* Форма в стиле бланка */
+/* Форма в стиле «космического бланка» */
 .booking-form {
     display: flex;
     flex-direction: column;
@@ -593,7 +639,8 @@ section {
     padding: 30px;
     background: var(--bg-paper);
     border: 4px solid var(--ochre);
-    box-shadow: 8px 8px 0 var(--red-dark);
+    border-radius: 16px;
+    box-shadow: 8px 8px 0 var(--red-dark), 0 0 30px rgba(107, 47, 184, 0.5);
 }
 
 .form-row {
@@ -608,8 +655,9 @@ section {
     font-size: 0.75rem;
     font-weight: 700;
     text-transform: uppercase;
-    color: var(--green-dark);
+    color: var(--green);
     margin-bottom: 6px;
+    text-shadow: 0 0 8px rgba(63, 240, 255, 0.5);
 }
 
 .form-group input,
@@ -622,6 +670,7 @@ section {
     color: var(--text-ink);
     font-family: var(--font-serif);
     font-size: 1rem;
+    border-radius: 8px;
     transition: all 0.2s;
 }
 
@@ -629,15 +678,16 @@ section {
 .form-group select:focus,
 .form-group textarea:focus {
     outline: none;
-    background: rgba(255,255,255,0.4);
-    border-color: var(--red);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: var(--green);
+    box-shadow: 0 0 14px rgba(63, 240, 255, 0.5);
 }
 
 .form-group textarea { resize: vertical; min-height: 80px; }
 
 .form-status {
     text-align: center;
-    color: var(--green-dark);
+    color: var(--green);
     font-weight: 700;
     opacity: 0;
     transition: opacity 0.3s;
@@ -647,10 +697,11 @@ section {
 
 /* ===== ФУТЕР ===== */
 .footer {
-    background: var(--text-ink);
-    color: var(--bg-paper-dark);
+    background: var(--bg);
+    color: var(--text-muted);
     padding: 60px 0 30px;
     border-top: 8px solid var(--red);
+    box-shadow: 0 0 30px rgba(255, 46, 136, 0.3);
 }
 
 .footer-top {
@@ -661,7 +712,7 @@ section {
 }
 
 .footer-brand .logo { margin-bottom: 16px; }
-.footer-brand .logo-mark { background: var(--ochre); color: var(--text-ink); }
+.footer-brand .logo-mark { background: radial-gradient(circle, var(--ochre) 0 45%, var(--red) 46% 60%, #0a0612 61%); color: var(--text); }
 .footer-brand .logo-text { color: var(--text); }
 
 .footer-tagline {
@@ -688,7 +739,7 @@ section {
     transition: color 0.2s;
 }
 
-.footer-nav a:hover { color: var(--ochre); }
+.footer-nav a:hover { color: var(--ochre); text-shadow: 0 0 10px var(--ochre); }
 
 .social-links {
     display: flex;
@@ -703,20 +754,22 @@ section {
     color: var(--ochre);
     text-decoration: none;
     font-size: 1.1rem;
+    border-radius: 50%;
     transition: all 0.2s;
 }
 
 .social-links a:hover {
     background: var(--ochre);
-    color: var(--text-ink);
+    color: var(--bg);
     transform: translateY(-2px);
+    box-shadow: 0 0 16px var(--ochre);
 }
 
 .footer-bottom {
     display: flex;
     justify-content: space-between;
     padding-top: 24px;
-    border-top: 1px solid rgba(200, 154, 63, 0.3);
+    border-top: 1px solid rgba(232, 176, 75, 0.25);
     color: var(--text-muted);
     font-family: var(--font-mono);
     font-size: 0.8rem;
@@ -750,7 +803,7 @@ section {
 @media (max-width: 768px) {
     nav { padding: 16px 20px; }
     .burger { display: flex; }
-    
+
     .nav-links {
         position: fixed;
         top: 0; right: -100%;
@@ -762,16 +815,16 @@ section {
         gap: 20px;
         transition: right 0.3s;
         border-left: 4px solid var(--red);
-        box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+        box-shadow: -10px 0 30px rgba(0, 0, 0, 0.6), 0 0 30px rgba(255, 46, 136, 0.4);
     }
     .nav-links.open { right: 0; }
     .nav-links a { font-size: 1.1rem; }
-    
+
     .hero-content { padding: 40px 20px; }
     .hero-btns .btn { width: 100%; justify-content: center; }
     .hero-stats { gap: 16px; }
     .hero-stat-divider { display: none; }
-    
+
     section { padding: 70px 0; }
     .menu-grid { grid-template-columns: 1fr; }
     .form-row { grid-template-columns: 1fr; }
@@ -783,4 +836,23 @@ section {
     .gallery-item--large { grid-column: span 1; }
     .visual-emoji { font-size: 5rem; }
     .booking-form { padding: 20px; }
+}
+/* ===== КРУТЯЩАЯСЯ ВИНИЛОВАЯ ПЛАСТИНКА ===== */
+.vinyl-spinner {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 40px;
+    border-radius: 50%;
+    /* Бороздки пластинки */
+    background:
+        repeating-radial-gradient(circle at center,
+            var(--bg-paper-dark) 0 2px,
+            #0a0612 2px 5px);
+    box-shadow:
+        inset 0 0 0 6px #0a0612,
+        inset 0 0 40px rgba(0, 0, 0, 0.9),
+        0 0 30px rgba(107, 47, 184, 0.6),
+        0 0 60px rgba(255, 46, 136, 0.35);
+    animation: vinyl-spin 10s linear infinite;
 }

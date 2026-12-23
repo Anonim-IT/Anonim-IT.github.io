@@ -1,5 +1,5 @@
 /* =========================================
-   ПРАВИЛА — ПОСТСОВЕТСКИЙ СТИЛЬ
+   ПРАВИЛА — КОСМОС-ВИНИЛ
    ========================================= */
 
 /* ===== HERO ПРАВИЛ ===== */
@@ -7,19 +7,23 @@
     padding: 160px 0 60px;
     text-align: center;
     position: relative;
-    background: var(--bg-concrete);
+    background:
+        radial-gradient(ellipse at 50% 30%, rgba(107, 47, 184, 0.4), transparent 60%),
+        var(--bg-concrete);
     border-bottom: 6px solid var(--ochre);
+    box-shadow: 0 0 30px rgba(107, 47, 184, 0.4);
     overflow: hidden;
 }
 
 .rules-hero::before {
-    content: '★';
+    content: '✦';
     position: absolute;
     font-size: 25rem;
-    color: rgba(200, 154, 63, 0.04);
+    color: rgba(63, 240, 255, 0.05);
     top: 5%; right: 5%;
     line-height: 1;
     pointer-events: none;
+    text-shadow: 0 0 60px rgba(63, 240, 255, 0.2);
 }
 
 .rules-title {
@@ -30,6 +34,7 @@
     margin-bottom: 20px;
     position: relative;
     z-index: 2;
+    text-shadow: 0 0 24px rgba(107, 47, 184, 0.9);
 }
 
 .rules-subtitle {
@@ -58,15 +63,18 @@
     position: sticky;
     top: 80px;
     z-index: 100;
-    background: var(--bg-concrete);
+    background: rgba(13, 10, 24, 0.9);
+    backdrop-filter: blur(8px);
     padding: 16px 0;
     border-bottom: 2px dashed var(--ochre);
+    box-shadow: 0 0 20px rgba(107, 47, 184, 0.3);
 }
 
 .rules-nav-link {
     padding: 8px 16px;
     background: var(--bg-paper);
-    border: 2px solid var(--text-ink);
+    border: 2px solid var(--ochre);
+    border-radius: 999px;
     color: var(--text-ink);
     text-decoration: none;
     font-family: var(--font-mono);
@@ -74,14 +82,14 @@
     font-weight: 700;
     text-transform: uppercase;
     transition: all 0.2s;
-    box-shadow: 3px 3px 0 var(--ochre);
+    box-shadow: 3px 3px 0 var(--red-dark), 0 0 14px rgba(107, 47, 184, 0.4);
 }
 
 .rules-nav-link:hover {
-    background: var(--red);
-    color: var(--bg-paper);
+    background: linear-gradient(90deg, var(--blue-tile), var(--red));
+    color: #fff;
     transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 var(--ochre);
+    box-shadow: 4px 4px 0 var(--ochre), 0 0 22px rgba(255, 46, 136, 0.7);
 }
 
 /* ===== СТАТЬИ ===== */
@@ -91,18 +99,19 @@
     margin-bottom: 30px;
     background: var(--bg-paper);
     color: var(--text-ink);
-    border: 3px solid var(--text-ink);
-    box-shadow: 8px 8px 0 var(--ochre);
+    border: 3px solid var(--ochre);
+    border-radius: 16px;
+    box-shadow: 8px 8px 0 var(--ochre), 0 0 24px rgba(107, 47, 184, 0.35);
     scroll-margin-top: 140px;
-    transition: transform 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s;
 }
 
 .rules-article:hover {
     transform: translate(-2px, -2px);
-    box-shadow: 10px 10px 0 var(--red-dark);
+    box-shadow: 10px 10px 0 var(--red), 0 0 34px rgba(255, 46, 136, 0.6);
 }
 
-/* Номер раздела */
+/* Номер раздела — как виниловая «плашка» */
 .rule-number {
     position: absolute;
     top: 32px;
@@ -110,14 +119,17 @@
     font-family: var(--font-display);
     font-size: 2.5rem;
     font-weight: 700;
-    color: var(--red);
+    color: var(--ochre);
     line-height: 1;
-    border: 3px solid var(--red);
+    border: 3px solid var(--ochre);
+    border-radius: 12px;
     padding: 8px 12px;
-    background: var(--bg-paper-dark);
+    background: var(--bg);
+    text-shadow: 0 0 16px rgba(232, 176, 75, 0.8);
+    box-shadow: 0 0 18px rgba(232, 176, 75, 0.4);
 }
 
-/* Штампы */
+/* Штампы — неоновые */
 .rule-stamp {
     position: absolute;
     top: 20px;
@@ -127,19 +139,24 @@
     font-weight: 700;
     letter-spacing: 1px;
     text-transform: uppercase;
-    color: var(--green-dark);
-    border: 2px solid var(--green-dark);
+    color: var(--green);
+    border: 2px solid var(--green);
+    border-radius: 6px;
     padding: 4px 10px;
     transform: rotate(-8deg);
-    opacity: 0.8;
-    background: rgba(74, 93, 58, 0.1);
+    opacity: 0.9;
+    background: rgba(63, 240, 255, 0.08);
+    text-shadow: 0 0 10px rgba(63, 240, 255, 0.6);
+    box-shadow: 0 0 12px rgba(63, 240, 255, 0.35);
 }
 
 .rule-stamp.stamp-red {
     color: var(--red);
     border-color: var(--red);
-    background: rgba(184, 50, 42, 0.1);
+    background: rgba(255, 46, 136, 0.1);
     transform: rotate(6deg);
+    text-shadow: 0 0 10px rgba(255, 46, 136, 0.6);
+    box-shadow: 0 0 12px rgba(255, 46, 136, 0.35);
 }
 
 /* Заголовки статей */
@@ -149,10 +166,11 @@
     font-weight: 600;
     letter-spacing: 1px;
     margin-bottom: 24px;
-    color: var(--text-ink);
-    border-bottom: 2px solid var(--text-ink);
+    color: var(--text);
+    border-bottom: 2px solid var(--ochre);
     padding-bottom: 8px;
     display: inline-block;
+    text-shadow: 0 0 14px rgba(107, 47, 184, 0.7);
 }
 
 /* Списки */
@@ -168,7 +186,7 @@
     counter-increment: rule;
     position: relative;
     padding-left: 40px;
-    color: #3a352e;
+    color: var(--text-muted);
     font-size: 1rem;
     line-height: 1.6;
 }
@@ -181,14 +199,16 @@
     font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 700;
-    color: var(--bg-paper);
-    background: var(--red);
+    color: #fff;
+    background: linear-gradient(135deg, var(--blue-tile), var(--red));
     border: 2px solid var(--red-dark);
+    border-radius: 8px;
     width: 28px;
     height: 28px;
     display: flex;
     align-items: center;
     justify-content: center;
+    box-shadow: 0 0 12px rgba(255, 46, 136, 0.5);
 }
 
 /* Примечание */
@@ -197,9 +217,11 @@
     margin-top: 40px;
     padding: 30px;
     background: var(--bg-paper-dark);
-    border: 3px dashed var(--text-ink);
+    border: 3px dashed var(--ochre);
+    border-radius: 16px;
     text-align: center;
     color: var(--text-ink);
+    box-shadow: 0 0 24px rgba(107, 47, 184, 0.4);
 }
 
 .rules-footer-note p {
@@ -213,10 +235,13 @@
     text-decoration: none;
     border-bottom: 2px solid var(--red);
     font-weight: 700;
+    text-shadow: 0 0 10px rgba(255, 46, 136, 0.5);
 }
 
 .rules-footer-note a:hover {
-    color: var(--red-dark);
+    color: var(--ochre);
+    border-color: var(--ochre);
+    text-shadow: 0 0 10px rgba(232, 176, 75, 0.7);
 }
 
 .note-stamp {
@@ -226,30 +251,36 @@
     font-size: 0.8rem;
     font-weight: 700;
     letter-spacing: 2px;
-    color: var(--green-dark);
-    border: 3px solid var(--green-dark);
+    color: var(--green);
+    border: 3px solid var(--green);
+    border-radius: 8px;
     padding: 6px 16px;
     transform: rotate(-3deg);
-    opacity: 0.8;
+    opacity: 0.9;
+    text-shadow: 0 0 10px rgba(63, 240, 255, 0.6);
+    box-shadow: 0 0 14px rgba(63, 240, 255, 0.35);
 }
 
 /* Активная ссылка в навигации */
 .active-link {
     color: var(--text) !important;
     border-bottom-color: var(--red) !important;
+    text-shadow: 0 0 10px rgba(255, 46, 136, 0.6);
 }
 
 /* ===== АДАПТИВ ===== */
 @media (max-width: 768px) {
     .rules-hero { padding: 120px 0 40px; }
-    
+
     .rules-nav {
         position: static;
         padding: 0;
         border-bottom: none;
         margin-bottom: 40px;
+        background: transparent;
+        box-shadow: none;
     }
-    
+
     .rules-nav-link {
         font-size: 0.7rem;
         padding: 6px 12px;
@@ -257,7 +288,7 @@
 
     .rules-article {
         padding: 70px 20px 30px;
-        box-shadow: 5px 5px 0 var(--ochre);
+        box-shadow: 5px 5px 0 var(--ochre), 0 0 18px rgba(107, 47, 184, 0.3);
     }
 
     .rule-number {
@@ -281,4 +312,23 @@
         font-size: 0.9rem;
         padding-left: 34px;
     }
+}
+/* ===== КРУТЯЩАЯСЯ ВИНИЛОВАЯ ПЛАСТИНКА ===== */
+.vinyl-spinner {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin: 0 auto 40px;
+    border-radius: 50%;
+    /* Бороздки пластинки */
+    background:
+        repeating-radial-gradient(circle at center,
+            var(--bg-paper-dark) 0 2px,
+            #0a0612 2px 5px);
+    box-shadow:
+        inset 0 0 0 6px #0a0612,
+        inset 0 0 40px rgba(0, 0, 0, 0.9),
+        0 0 30px rgba(107, 47, 184, 0.6),
+        0 0 60px rgba(255, 46, 136, 0.35);
+    animation: vinyl-spin 10s linear infinite;
 }
